@@ -2,7 +2,7 @@
 name: app-launchpad
 description: Build or adopt an issue-to-release delivery workflow for an app. Use when starting a project, integrating an existing repository, or resuming a delivery task with App Launchpad. Do not use for standalone incident queries or unrelated code changes.
 metadata:
-  version: "1.18.0"
+  version: "1.19.0"
 ---
 
 # App Launchpad
@@ -12,7 +12,7 @@ metadata:
 1. Inspect AGENTS.md, Git status/remotes, the handoff and current issue/PR. Apply [safety and decision authority](references/safety.md) and use [discovery](references/discovery.md) for missing decisions. Continue authorized local implementation and checks while remote access, configuration or approval is pending.
 2. For a new repository, confirm the owner, name, visibility and empty destination. Generate from [app-launchpad-template](https://github.com/theharithsa/app-launchpad-template) by default and record the source version and commit. For an existing repository, follow [adoption](references/github-release.md#adopt-or-audit-the-workflow). Record pending adoption when GitHub is unavailable or the work is local-only.
 3. Follow the [delivery path that matches the project](references/github-release.md#choose-the-delivery-path). Use issue-linked PRs and checks sized to the risk. Use the [selected GitHub Project](references/github-projects.md) when the project tracks work there.
-4. Select the relevant references below. In template projects, read `skills/catalog.json` and the affected service skills. For new app work, prove an end-to-end slice with real checks for the chosen stack.
+4. For every update in an App Launchpad project, use the repository catalog and complete [skill maintenance](references/services.md#maintain-skills-on-every-update) under `skills/` in the same change. For new app work, prove an end-to-end slice with real checks for the chosen stack.
 5. For an app with a public website, apply the [public entry and recovery contract](references/product-launch.md#public-entry-and-recovery). For new or materially changed public guides, complete the [first-time reader walkthrough](references/product-launch.md#first-time-reader-walkthrough). Use [completion](references/completion.md) to record results and remaining dependencies.
 
 ## Task routing

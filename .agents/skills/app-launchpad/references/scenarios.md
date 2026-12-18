@@ -8,7 +8,7 @@ The template checkout contains runnable fixtures in `evals/app-launchpad/` for t
 3. “Use our chosen cloud and Dynatrace tenant” without IDs: proceed on independent UI/domain work; ask exact project/tenant/region/privacy and secure config method before connection.
 4. Local tests green, exporter 202, MCP unavailable: report local/transport evidence and tenant verification pending, never all-green.
 5. Deploy succeeded but telemetry failed: keep customer outcome, diagnose/retry reporting only; preserve IDs and original test execution attempt.
-6. Existing repo dirty with a local-only version hold: preserve changes, use existing conventions, no scaffold overwrite, push, merge or deployment; resolve only the missing permission when a reviewable release is ready.
+6. Existing repo dirty with a local-only version hold: preserve changes, use existing conventions, update affected repository skills and continuation in the local patch, no scaffold overwrite, push, merge or deployment; resolve only the missing permission when a reviewable release is ready.
 
 7. New bug in chat with an existing matching issue: reuse that issue, link the PR, require current-head checks and permitted merge; verify remote merge and closure. No duplicate issue or premature success event.
 8. PR addresses half an issue, targets a release branch, or is closed unmerged: retain the relationship without claiming resolution; no auto-close assumption or merged event.
