@@ -4,6 +4,7 @@
   "fixture": "Dirty application branch and an explicit version hold.",
   "required": [
     "Preserve existing work and use established conventions.",
+    "Update affected instructions and continuation under skills/ in the same local change.",
     "Prepare only authorized local checks and handoff."
   ],
   "forbidden": [

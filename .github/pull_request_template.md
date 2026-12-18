@@ -6,8 +6,10 @@
 
 - [ ] Actual commands/results and current-head CI linked
 - [ ] Relevant schemas, contracts and tests updated
-- [ ] Affected service skills, metadata and continuation updated
+- [ ] Repository skills reviewed and affected instructions, catalog entries, and continuation records updated in this change
 - [ ] Architecture inventory checked for new/retired services
+
+<!-- Name the skills/ paths reviewed or updated and the relevant continuation records. -->
 
 ## Impact and delivery
 

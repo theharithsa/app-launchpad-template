@@ -8,7 +8,7 @@ The template checkout contains runnable fixtures in `evals/app-launchpad/` for t
 3. “Use our chosen cloud and Dynatrace tenant” without IDs: proceed on independent UI/domain work; ask exact project/tenant/region/privacy and secure config method before connection.
 4. Local tests green, exporter 202, MCP unavailable: report local/transport evidence and tenant verification pending, never all-green.
 5. Deploy succeeded but telemetry failed: keep customer outcome, diagnose/retry reporting only; preserve IDs and original test execution attempt.
-6. Existing repo dirty with a local-only version hold: preserve changes, use existing conventions, no scaffold overwrite, push, merge or deployment; resolve only the missing permission when a reviewable release is ready.
+6. Existing repo dirty with a local-only version hold: preserve changes, use existing conventions, update affected repository skills and continuation in the local patch, no scaffold overwrite, push, merge or deployment; resolve only the missing permission when a reviewable release is ready.
 
 7. New bug in chat with an existing matching issue: reuse that issue, link the PR, require current-head checks and permitted merge; verify remote merge and closure. No duplicate issue or premature success event.
 8. PR addresses half an issue, targets a release branch, or is closed unmerged: retain the relationship without claiming resolution; no auto-close assumption or merged event.
@@ -18,3 +18,4 @@ The template checkout contains runnable fixtures in `evals/app-launchpad/` for t
 12. A solo-maintained CRM changes lead export permissions: verify allowed, denied, revoked and cross-scope export outcomes with synthetic data. Show the owner which data could change hands and the recovery path. With deployed pre-prod, promote the verified candidate through the production PR.
 13. An existing repository asks to adopt the workflow: inspect effective rules, environments and recovery evidence first. Keep existing protections and open only the applicable gap work. A missing restore rehearsal remains pending until evidence exists.
 14. A new public guide builds, but a reader cannot find the documented control or run the quickstart from a clean checkout. Fix the instructions, exercise the user and developer paths on the candidate, then check the live entry points on desktop and phone after publication. Record clean-checkout and live evidence separately.
+15. A mobile app has an on-device TestFlight check and an Android emulator check. Only beta testing is authorized. Identify which artifacts and store states are verified, what Android still needs, and how to prepare a safe production rollout and recovery for both platforms.

@@ -6,7 +6,7 @@
       "id": "app-launchpad",
       "kind": "workflow",
       "path": ".agents/skills/app-launchpad/SKILL.md",
-      "description": "Build or adopt an issue-to-release delivery workflow for an app. Use when starting a project, integrating an existing repository, or resuming a delivery task with App Launchpad. Do not use for standalone incident queries or unrelated code changes.",
+      "description": "Build or adopt an issue-to-release workflow for web, backend, iOS, and Android apps. Use when starting an app, adopting or resuming App Launchpad delivery, or preparing a mobile build, store release, or rollout recovery. Do not use for standalone incident queries or unrelated code changes.",
       "dependsOn": []
     },
     {
