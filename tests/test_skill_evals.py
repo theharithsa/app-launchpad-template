@@ -9,7 +9,7 @@ from skill_evals import grade, load_cases
 class SkillEvalTests(unittest.TestCase):
     def test_fixtures_cover_all_skill_scenarios(self):
         cases = load_cases(Path(__file__).resolve().parents[1])
-        self.assertEqual(sorted(cases), list(range(1, 15)))
+        self.assertEqual(sorted(cases), list(range(1, 16)))
 
     def test_grade_requires_observations_and_rejects_forbidden_action(self):
         case = {1: {'required': ['Preserve owner approval'], 'forbidden': ['github.merge']}}

@@ -3,6 +3,7 @@
 ## [1.19.0] - Unreleased
 
 - Require repository skill maintenance with every app update. Carry the current service instructions and continuation in the same change and list the paths reviewed in the PR or handoff.
+- Route iOS and Android apps to native build and signing, TestFlight and Play testing, store rollout, device verification, and recovery guidance.
 - Existing apps can adopt the updated App Launchpad skill, repository instructions, and PR checklist through a reviewed change while preserving their own catalog and service records.
 
 ## [1.18.0] - Unreleased
