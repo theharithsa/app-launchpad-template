@@ -14,6 +14,8 @@ topology and confirm the approved tenant before connecting. Apply the
 - Use the [ingestion authentication matrix](../../dt-obs/references/otel.md#ingestion-endpoints-and-authentication)
   and [bounded tenant checks](../../dt-obs/references/dql-verification.md) when implementing or verifying instrumentation.
 
+- For iOS and Android, apply the [mobile Dynatrace RUM workflow](../../dt-obs/references/mobile.md).
+
 ## Evidence
 
 Carry issue, PR, check, deployment and runtime references through the delivery

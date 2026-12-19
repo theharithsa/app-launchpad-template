@@ -29,6 +29,22 @@ def skill_version(source):
     return version[1] if version else None
 
 
+def check_repository_skill_update(root, base):
+    """Require a checked-in skill edit on a nonempty PR."""
+    result = subprocess.run(
+        ['git', 'diff', '--name-only', '--no-renames', '-z', base, 'HEAD', '--'],
+        cwd=root, check=True, capture_output=True, text=True, encoding='utf-8', timeout=15,
+    )
+    changed = result.stdout.strip('\0').split('\0') if result.stdout else []
+    if not changed:
+        return []
+    catalog = load_json(root / 'skills/catalog.json')
+    skill_paths = {entry['path'] for entry in catalog['skills'] if entry['path'].startswith('skills/')}
+    if any(path in skill_paths and (root / path).is_file() for path in changed):
+        return []
+    return ['Update a registered skill under skills/ in the same pull request']
+
+
 def check_skill_release(root, base):
     def git(*args, check=True):
         return subprocess.run(['git', *args], cwd=root, check=check, capture_output=True, text=True,
@@ -166,9 +182,15 @@ def main():
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--ready', action='store_true')
     parser.add_argument('--json', action='store_true', dest='json_output')
+    parser.add_argument('--pr-base', default=os.environ.get('APP_LAUNCHPAD_PR_BASE'))
     parser.add_argument('--skill-base', default=os.environ.get('APP_LAUNCHPAD_RELEASE_BASE'))
     args = parser.parse_args()
     errors = validate(args.root, args.ready)
+    if args.pr_base and not errors:
+        try:
+            errors = check_repository_skill_update(args.root, args.pr_base)
+        except (OSError, subprocess.SubprocessError):
+            errors = ['Could not verify repository skill changes against the PR base revision']
     if args.skill_base and not errors:
         try:
             errors = sorted(check_skill_release(args.root, args.skill_base)

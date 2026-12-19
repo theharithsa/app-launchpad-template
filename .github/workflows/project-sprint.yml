@@ -1,0 +1,34 @@
+name: Assign active sprint
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number to repair
+        required: true
+        type: number
+permissions:
+  contents: read
+concurrency:
+  group: project-sprint-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: vars.APP_LAUNCHPAD_PROJECT_NUMBER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Assign and verify sprint intake
+        env:
+          GH_TOKEN: ${{ secrets.APP_LAUNCHPAD_PROJECT_TOKEN }}
+          PROJECT_NUMBER: ${{ vars.APP_LAUNCHPAD_PROJECT_NUMBER }}
+          PROJECT_TIMEZONE: ${{ vars.APP_LAUNCHPAD_PROJECT_TIMEZONE || 'UTC' }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue }}
+        run: |
+          test -n "$GH_TOKEN" || { echo 'Missing APP_LAUNCHPAD_PROJECT_TOKEN'; exit 1; }
+          python3 scripts/github_project.py intake --project "$PROJECT_NUMBER" --issue "$ISSUE_NUMBER" --timezone "$PROJECT_TIMEZONE"

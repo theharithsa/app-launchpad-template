@@ -2,6 +2,8 @@
 
 Use the existing primary board when it serves the project. If the owner chooses repository issues without a board, record that choice and track delivery with repository milestones. Keep private details out of public board fields and updates.
 
+New web and mobile apps follow [GitHub and Pipeline onboarding](onboarding.md) and its readiness check.
+
 ## Check access
 
 Use `gh auth status --hostname github.com` to confirm the account and its GitHub CLI OAuth scopes locally. The CLI uses `read:project` for reads and `project` for changes. Verify the selected board with `gh project view NUMBER --owner OWNER`. When using a fine-grained token or another connector, check the selected owner's Projects permission and the board role separately. A successful read does not establish write access.
@@ -42,6 +44,10 @@ The milestone job uses the event item or the open unassigned list. It preserves
 assigned milestones, uses dependency maintenance for Dependabot PRs and reopens
 a named intake milestone if required. Reconcile historical releases against
 verified evidence separately.
+
+The active sprint workflow moves a new unassigned issue to Planned and the
+current iteration. It reads each change back from GitHub and preserves existing
+assignments and deferred work. See the [onboarding setup and repair](onboarding.md).
 
 ## Keep the Project useful
 

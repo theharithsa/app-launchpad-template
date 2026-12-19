@@ -2,7 +2,7 @@
 name: dt-obs
 description: Plan, implement and verify Dynatrace browser RUM, OpenTelemetry, business events and delivery telemetry. Use when instrumenting an app, service, worker or CI workflow. Do not use for routine telemetry investigation without instrumentation changes.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Dynatrace application and development lifecycle observability
@@ -19,6 +19,7 @@ Use [the plan template](assets/observability-plan.md). Resolve missing tenant/ta
 
 ## Select the implementation path
 
+- iOS and Android: read [mobile RUM](references/mobile.md) for initialization, consent, symbols and release evidence.
 - Browser/static/SPA: read [RUM and identity](references/rum.md).
 - API, service, worker, serverless or Collector: read [OTel and correlation](references/otel.md). Use the native SDK for the actual runtime; Node is the worked pattern, not a restriction.
 - Orders, accounts, subscriptions or other durable domain outcomes: read [business events](references/business-events.md).
@@ -31,7 +32,7 @@ Use [the plan template](assets/observability-plan.md). Resolve missing tenant/ta
 
 ## Preserve these invariants
 
-1. RUM describes browser experience. Browser-reported success does not certify a database commit. Server-confirmed events come from durable domain state/outbox or committed-change capture.
+1. RUM describes browser or mobile experience. Client-reported success does not certify a database commit. Server-confirmed events come from durable domain state/outbox or committed-change capture.
 2. Verify backend identity independently. Browser tags and incoming trace headers grant no permission. Email tagging requires the target app's consent/privacy decision; consent applies to the selected app.
 3. Use real OTel context. Keep transaction IDs across the business operation and event delivery; request IDs identify attempts. Continue or link traces only where context is genuinely available. Never invent trace IDs merely to populate a field.
 4. Export credentials stay server-side. Use secret references and placeholders in artifacts. Never copy historical chat credentials into a skill, build, report or command log.

@@ -5,7 +5,7 @@
 1. Read [AGENTS.md](../AGENTS.md), the [catalog](../skills/README.md) and the task's [policy owner](policy-map.md).
 2. Generate the confirmed GitHub repository from the template, then complete the reset below.
 3. Complete the [project brief](project-brief.md) and [decisions](decisions.md). Use the [synthetic examples](../examples/README.md) for structure. Run `sh scripts/check.sh` and use the [discovery gate](../README.md) before scaffolding the app.
-4. If the project uses GitHub Projects, follow the [Project setup and permissions check](../.agents/skills/app-launchpad/references/github-projects.md). For an issue-only workflow, use repository issues and delivery milestones and record the chosen workflow in [delivery](delivery.md).
+4. For a new web or mobile app, follow [GitHub and Pipeline onboarding](../.agents/skills/app-launchpad/references/onboarding.md). Record the repo, Project, intake automation, active Sprint and Pipeline evidence in [delivery](delivery.md).
 ## First 30 minutes after generation
 
 | File or setting | Action |

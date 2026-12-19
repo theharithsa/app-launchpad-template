@@ -41,7 +41,9 @@ jobs:
           python -m pip install --disable-pip-version-check ruff==0.17.6
           ruff check scripts tests
       - name: Lint GitHub Actions workflows
-        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+        run: |
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 examples/android/android-pr.yml
 
   platform:
     needs: lint
@@ -62,6 +64,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Check foundation, links and tests
         env:
+          APP_LAUNCHPAD_PR_BASE: ${{ github.event.pull_request.base.sha || '' }}
           APP_LAUNCHPAD_RELEASE_BASE: ${{ github.repository == 'theharithsa/app-launchpad-template' && github.event.pull_request.base.sha || '' }}
           PYTHON: python
           PYTHONWARNDEFAULTENCODING: '1'
