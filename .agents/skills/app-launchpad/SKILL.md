@@ -2,7 +2,7 @@
 name: app-launchpad
 description: Build or adopt an issue-to-release workflow for web, backend, iOS, and Android apps. Use when starting an app, adopting or resuming App Launchpad delivery, or preparing a mobile build, store release, or rollout recovery. Do not use for standalone incident queries or unrelated code changes.
 metadata:
-  version: "1.19.0"
+  version: "1.20.0"
 ---
 
 # App Launchpad
@@ -26,7 +26,7 @@ In a template checkout, use the listed project checklist from skills/. The polic
 | Test suites and real execution | [Testing](references/testing.md) | `project-testing` |
 | Dynatrace RUM/OTel/events/SDLC | [Observability](references/observability.md) | `project-observability` |
 | GitHub Project, issue types, roadmap, Kanban, milestones and sprints | [Project tracking](references/github-projects.md) | |
-| CI, releases and recovery for repositories and mobile apps | [GitHub delivery](references/github-release.md), [iOS and Android](references/mobile-delivery.md) | `project-deployment` |
+| CI, releases and recovery for repositories and mobile apps | [GitHub delivery](references/github-release.md), [release closeout](references/github-release.md#close-out-a-published-version), [iOS and Android](references/mobile-delivery.md) | `project-deployment` |
 | PR documentation, public guides, launch media, and GitHub Pages | [Documentation and launch](references/product-launch.md) | `project-documentation` |
 | Resume or hand off | [Completion](references/completion.md) | `project-handoff` |
 | Trust, secrets, cost, authorization, delegation | [Safety](references/safety.md) | |

@@ -1,5 +1,9 @@
 # Template changelog
 
+## [1.20.0] - Unreleased
+
+- Require a version milestone before publication. Verify release scope, milestone and dedicated Project closure, and applicable Pipeline visibility as part of release closeout.
+
 ## [1.19.0] - Unreleased
 
 - Require repository skill maintenance with every app update. Carry the current service instructions and continuation in the same change and list the paths reviewed in the PR or handoff.

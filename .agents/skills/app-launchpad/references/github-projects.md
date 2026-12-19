@@ -28,7 +28,7 @@ expected value, and the check you will use afterward.
 - Use a milestone for the outcome and an iteration for the work window. Assign current work to one appropriate sprint. Keep cross-sprint epics as rollups and review unfinished work before moving it.
 - Record hard gates as native issue dependencies. Schedule dependent pilots after isolation, migration or other prerequisite acceptance. If dates move, reconcile dependent issues, milestones and saved views.
 - Link an implementation PR to the issue and its milestone. Use a non-closing reference while acceptance is pending. Verify issue closure against its agreed outcome.
-- At release, review issue/PR membership, classification and milestone scope. Backfill only with verified release evidence. Close released milestones after all intended work is resolved and record the destination of any agreed carryover.
+- At release, use the [published version closeout](github-release.md#close-out-a-published-version) to reconcile milestones, Projects, and published evidence. Use the same checks for historical backfills.
 - At intake, use the issue forms and [staged delivery walkthrough](https://github.com/theharithsa/app-launchpad-template/blob/main/docs/promotion-walkthrough.md), or open `docs/promotion-walkthrough.md` in the generated app.
 
 ## Intake automation

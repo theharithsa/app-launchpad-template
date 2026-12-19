@@ -13,6 +13,7 @@
 
 ## Impact and delivery
 
+- [ ] Versioned work is linked to its release milestone
 - [ ] Scope, migration/rollback and telemetry impact recorded
 - [ ] Remaining decisions, evidence gaps and authorized delivery scope stated
 
