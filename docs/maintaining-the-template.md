@@ -22,7 +22,7 @@ guard the sections already associated with released tags.
 1. Use the issue and milestone to define scope. Implement on a branch and open a PR to the protected default branch.
 2. For bundled App Launchpad or dt-obs changes, update `TEMPLATE_VERSION`, README, project metadata, App Launchpad's version and the template changelog together. Advance dt-obs's own version when its content changes.
 3. Run `sh scripts/check.sh` and the applicable [skill evaluations](../evals/app-launchpad/README.md). Record the candidate revision and verify its current-head checks.
-4. After the authorized merge, tag the verified merge with `v<VERSION>`. Verify the remote tag target and any authorized GitHub Release. Each published tag is immutable.
-5. Reconcile the release milestone after the tag and release record are verified. Close it once its scope is resolved. Verify any separately deployed product site from its own release evidence.
+4. Publish the authorized template release from the checked merge. Verify its immutable remote tag, exact source commit, and published GitHub Release.
+5. Complete the [published version closeout](../.agents/skills/app-launchpad/references/github-release.md#close-out-a-published-version). Verify any separately deployed product site from its own release evidence.
 
 [Project](https://github.com/users/theharithsa/projects/3) · [Template releases](https://github.com/theharithsa/app-launchpad-template/releases)

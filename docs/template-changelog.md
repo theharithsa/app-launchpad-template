@@ -1,5 +1,15 @@
 # Template changelog
 
+## [1.20.0] - 2026-12-19
+
+This cumulative release includes the v1.15.0 through v1.19.0 development milestones.
+
+- Require a checked-in skill update on every nonempty PR through the required Foundation check.
+- Require public GitHub and Pipeline onboarding for new web and mobile apps. Add active sprint intake, with GitHub read-back and a Pipeline evidence check.
+- Add unsigned Android build, release lint, JVM and emulator PR checks and an iOS adoption path. Add mobile RUM consent, symbols and verification guidance in bundled dt-obs 1.8.0.
+- Update the GitHub Pages upload and deployment actions to pinned v5.0.1 releases.
+- Require a version milestone before publication. Verify release scope, milestone and dedicated Project closure, and applicable Pipeline visibility as part of release closeout.
+
 ## [1.19.0] - Unreleased
 
 - Require repository skill maintenance with every app update. Carry the current service instructions and continuation in the same change and list the paths reviewed in the PR or handoff.

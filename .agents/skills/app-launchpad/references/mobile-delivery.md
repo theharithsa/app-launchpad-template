@@ -2,6 +2,8 @@
 
 Use this path when building, updating, distributing, or operating an app that ships on iOS or Android. Follow the app's chosen toolchain. For Flutter, React Native, Expo, or another shared framework, use the project's build workflow and apply the platform checks to its resulting archive or bundle.
 
+Run the [required mobile PR checks](mobile-checks.md) and use the [mobile runtime evidence](../../dt-obs/references/mobile.md) for distribution and rollout verification.
+
 ## Identify the project and release target
 
 - For a new app, decide which platforms and OS versions to support and whether to use native or shared code. Get a primary journey running locally on each target before setting up store delivery. [Discovery and scope](discovery.md)

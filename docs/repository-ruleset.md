@@ -25,3 +25,19 @@ gh api repos/OWNER/REPOSITORY/rules/branches/main
 ```
 
 The [GitHub rulesets API](https://docs.github.com/en/rest/repos/rules) is the platform contract. Required settings are verified through GitHub state, not inferred from green CI.
+
+## Adopt the Android checks
+
+After the Android workflow has run on an actual PR, compare the five reported
+check names and their GitHub Actions app with the [mobile check example](../.agents/skills/app-launchpad/references/mobile-checks.md).
+Preview the additive rule with `python3 scripts/repository_ruleset.py --repo OWNER/REPO --android`.
+The preview includes `foundation` plus the five Android check contexts and
+restricts each to GitHub Actions. Use this example where those exact context
+names are in use. Retain all existing requirements such as security checks and
+stronger review policy.
+
+With the repository owner's authorization, use `--android --apply` and read
+the effective branch rules back. The separate Android ruleset leaves other
+rulesets intact. If a same-name ruleset differs, inspect it and keep stricter
+protections. For legacy branch protection, verify settings through the
+`repos/OWNER/REPO/branches/BRANCH/protection` endpoint as well.

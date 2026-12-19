@@ -1,0 +1,20 @@
+# New web and mobile app onboarding
+
+Use the same setup and readiness check for new web, iOS and Android apps under the approved owner. For theharithsa's App Launchpad portfolio, public GitHub source and a public Project are required. Confirm the owner, app name and public visibility before creating either. Treat an existing app as an adoption task and record the work that remains.
+
+1. Find the intended repository by owner and name. Reuse it if it is already the agreed app. Otherwise generate a public repo from the App Launchpad template in an empty destination. Record its URL, default branch and the template version and source SHA in the app's project record. Run the local discovery gate, `python3 scripts/check_foundation.py --ready`.
+2. Find the app's open public GitHub Project by owner and saved Project number. Reuse it. If it needs creating, copy the [App Launchpad Project baseline](https://github.com/users/theharithsa/projects/3) when available and configure it for the app. Link the repo and select it as the default repository for intake in GitHub. Verify the Status and native Sprint fields and the Backlog, Sprint planning, Milestones, Roadmap and Kanban views.
+3. Configure the Project's auto-add filter for the app's issues and PRs. Verify the built-in item closed, PR merged and item reopened workflows with a real item or an isolated fixture. Keep automatic issue close from a status change disabled. Enable the repository issue type and milestone workflows. In the app repository set `APP_LAUNCHPAD_PROJECT_NUMBER` and, when needed, `APP_LAUNCHPAD_PROJECT_TIMEZONE` (an IANA name). Use an approved, narrowly scoped GitHub Projects write credential in the `APP_LAUNCHPAD_PROJECT_TOKEN` Actions secret. Store no token in source. GitHub's repository Actions token does not grant write access to a user Project.
+4. Reuse an actionable setup issue from this repo or create one describing the actual setup. Confirm the board can add it and Automation fills an empty sprint with the iteration covering today and moves Backlog to Planned. Labels `deferred`, `status: deferred` and `wontfix` hold the item. Preserve existing sprint assignments and execution statuses. Use [Project tracking](github-projects.md) for repair and separate milestone selection. If no active sprint exists, add the scheduling gap to the setup issue and continue after it is resolved.
+5. Verify the GitHub repository and board match [Pipeline](https://pipeline.theharithsanotes.com/). Keep the setup issue open with the exact missing step until this check passes. Reuse the same repository, board and issue on retries.
+
+From the generated checkout, run this after inspecting the default repository and auto-add filter in the GitHub Project settings:
+
+```sh
+python3 scripts/github_project.py verify --repo OWNER/REPO --project PROJECT_NUMBER \
+  --issue ISSUE_NUMBER --board-settings-verified
+```
+
+The command is read-only. It compares public visibility, repository linkage, views, workflow enablement, item membership and the Pipeline status, sprint and milestone with GitHub. The flag records the manual check for settings GitHub's Project query does not expose. Use `--tag vX.Y.Z` to require a specific latest published Release when doing closeout. Record the receipt and a pending first release until there is an approved version to ship. To repair a missing sprint assignment, run the **Assign active sprint** workflow for the existing issue or run `scripts/github_project.py intake` with approved Project access and the same arguments for repo, Project and issue. A rerun preserves an assigned sprint.
+
+[GitHub template generation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) · [GitHub Project automations](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations) · [GitHub Projects API permissions](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects)

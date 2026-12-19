@@ -110,6 +110,31 @@ class FoundationTests(unittest.TestCase):
                         encoding='utf-8', newline='\n')
         self.assertEqual(foundation.validate(root), [])
 
+    def test_pr_requires_a_registered_skill_change(self):
+        root = self.fixture()
+
+        def git(*args):
+            return subprocess.check_output(['git', *args], cwd=root, encoding='utf-8', timeout=15).strip()
+
+        def commit(label):
+            git('add', '-A')
+            git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test',
+                '-c', 'commit.gpgsign=false', 'commit', '-qm', label)
+
+        git('init', '-q')
+        commit('Generated app')
+        base = git('rev-parse', 'HEAD')
+        self.assertEqual(foundation.check_repository_skill_update(root, base), [])
+        (root / 'README.md').write_text('App update', encoding='utf-8')
+        (root / 'skills/extra.md').write_text('Unregistered notes', encoding='utf-8')
+        commit('No registered skill changed')
+        self.assertEqual(foundation.check_repository_skill_update(root, base),
+                         ['Update a registered skill under skills/ in the same pull request'])
+        skill = root / 'skills/project-testing/SKILL.md'
+        skill.write_text(skill.read_text(encoding='utf-8') + '\nVerify the app update.\n', encoding='utf-8')
+        commit('Update testing skill')
+        self.assertEqual(foundation.check_repository_skill_update(root, base), [])
+
     def test_released_changelog_sections_are_frozen(self):
         root = self.fixture()
         file = root / 'docs/template-changelog.md'
@@ -168,7 +193,8 @@ class FoundationTests(unittest.TestCase):
     def test_json_output_and_failure_exit_status(self):
         root = self.fixture()
         self.pending_project(root)
-        command = [sys.executable, str(ROOT/'scripts/check_foundation.py'), '--root', str(root), '--skill-base', '', '--json']
+        command = [sys.executable, str(ROOT/'scripts/check_foundation.py'), '--root', str(root),
+                   '--pr-base', '', '--skill-base', '', '--json']
         result = subprocess.run(command, capture_output=True, text=True, timeout=10, encoding='utf-8')
         payload = json.loads(result.stdout)
         self.assertEqual(result.returncode, 0, result.stdout)

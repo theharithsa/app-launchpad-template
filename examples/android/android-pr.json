@@ -1,0 +1,25 @@
+{
+  "gradleRoot": ".",
+  "module": ":app",
+  "java": "17",
+  "compileSdk": "35",
+  "buildTools": "35.0.0",
+  "emulatorApi": "35",
+  "debugVariant": "Debug",
+  "releaseVariant": "Release",
+  "reports": {
+    "debug apk": "app/build/outputs/apk/debug/*.apk",
+    "release bundle": "app/build/outputs/bundle/release/*.aab",
+    "mapping": "app/build/outputs/mapping/release/mapping.txt",
+    "release lint": "app/build/reports/lint-results-release.xml",
+    "jvm tests": "app/build/test-results/testDebugUnitTest/TEST-*.xml",
+    "emulator flows": "app/build/outputs/androidTest-results/connected/**/TEST-*.xml"
+  },
+  "flows": {
+    "launch": "example.app.AppFlows#launch",
+    "navigation": "example.app.AppFlows#navigate",
+    "create-edit-save-reopen": "example.app.AppFlows#createEditSaveReopen",
+    "denied-or-invalid": "example.app.AppFlows#rejectInvalidInput",
+    "offline-recovery": "example.app.AppFlows#recoverOffline"
+  }
+}

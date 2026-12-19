@@ -37,3 +37,5 @@ Owner: theharithsa. Scope: Python standard-library repository tooling; no applic
 - Template version/provenance follows [versioning](../../docs/versioning.md); app and upstream skill versions are separate. The partial bootstrap was removed in this baseline.
 - Documentation routing anchors are exercised by the contract suite. Illustration provenance and the owner-approved upstream-only calibration policy are recorded in [the notice](../ian-xiaohei-illustrations/NOTICE.md); removed PNGs are not part of generated repositories.
 - Runtime RUM/OTel/business events are inapplicable. GitHub Actions supplies check execution; no live Dynatrace observer/tenant integration is configured. Apply the [evidence contract](../../.agents/skills/app-launchpad/references/evidence.md) to handoff and reporting.
+
+Verify PR skill maintenance against the base in Foundation. Validate active sprint intake, the Pipeline onboarding comparison and the Android check example using the corresponding regression fixtures.

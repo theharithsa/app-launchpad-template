@@ -77,16 +77,24 @@ Let GitHub remove eligible merged head branches. Branch protection and rulesets 
 - An explicit local version hold may cover a review cycle, not indefinite reuse of a published tag.
 - Keep changelog and versioned impact plan with affected modules/contracts/data/indexes/config/secrets/docs/UI/tests/telemetry and rollback consequences.
 
-- Before publication complete all applicable predeploy gates once for the integrated change.
+- Before publication, create or reuse the milestone for the exact release version and link the intended issues and PRs. Complete the applicable predeploy gates on the integrated change.
 - Prepare rollback source/config/migrations; no destructive automatic rollback of customer data.
 - Deploy prerequisite indexes/schema/rules before queries that rely on them and confirm readiness.
 - Deploy all affected services when secret bindings/instrumentation change.
 - Publish docs/screenshots only when reviewed, synthetic and current.
 - Never reuse or overwrite a release tag.
-- After verifying the tag/release, reconcile shipped issues and merged PRs to the release milestone. Close that milestone only when every intended item is resolved; keep unfinished work visible in its next agreed milestone. Remove released work from backlog triage, and verify the milestone state on GitHub.
 
 - After deployment check exact version/SHA/artifact, service revisions/health and safe protected-route denial. Verify docs publication separately. For a package or template, verify the published tag, commit and package or release page as applicable.
 - Follow [dt-obs CI and release evidence](../../dt-obs/references/github-actions.md) for CI, deployment and runtime evidence. Leave a handoff linking the issue, PR, checks, publication and recovery instructions with the known limits.
+
+### Close out a published version
+
+Finish this checklist as part of the authorized release.
+
+1. Verify publication for the checked version and source revision or immutable artifact. For GitHub delivery, verify the remote tag target and the published GitHub Release for that tag. Keep the milestone open while publication is pending.
+2. Reconcile shipped issues and merged PRs to that version's milestone. Verify actual acceptance and closure. Move agreed carryover to its follow-up milestone and preserve its open state. Record unresolved scope or access as a pending closeout step.
+3. Close the released milestone when its scope is resolved. Read its state and open issue and PR membership back from GitHub. If a Project was dedicated to that version, close it after its work is resolved or moved and read back its closed state. Keep the ongoing app Project open for later delivery. Where Pipeline tracks the app, verify the repo has a public issue or PR on that open public app Project before closing a version Project. [GitHub Project closure](https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/closing-and-deleting-your-projects#closing-a-project)
+4. Record the version, release and artifact links, milestone closure, any dedicated Project closure, and carryover links. For apps tracked in Pipeline, verify the app is discoverable and the Published view matches the latest GitHub Release. Record any feed verification that is still pending.
 
 ### Weekly production releases with frequent staging
 
@@ -112,7 +120,7 @@ give its public API a separate compatibility version.
 4. Publish one immutable tag, release and changelog entry for the verified
    production release. Skip empty or unready windows and explicitly reschedule
    unfinished issues. Keep pre-release build records in CI and deployment
-   history. Attach the app version and run/attempt to delivery telemetry.
+   history. Attach the app version and run/attempt to delivery telemetry. Complete the [published version closeout](#close-out-a-published-version).
 5. For an incident that cannot wait, branch from the production release,
    exclude unfinished weekly work, and verify the patch in the project's
    isolated test path. Keep required checks and authorization. Record the

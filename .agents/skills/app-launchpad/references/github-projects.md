@@ -2,6 +2,8 @@
 
 Use the existing primary board when it serves the project. If the owner chooses repository issues without a board, record that choice and track delivery with repository milestones. Keep private details out of public board fields and updates.
 
+New web and mobile apps follow [GitHub and Pipeline onboarding](onboarding.md) and its readiness check.
+
 ## Check access
 
 Use `gh auth status --hostname github.com` to confirm the account and its GitHub CLI OAuth scopes locally. The CLI uses `read:project` for reads and `project` for changes. Verify the selected board with `gh project view NUMBER --owner OWNER`. When using a fine-grained token or another connector, check the selected owner's Projects permission and the board role separately. A successful read does not establish write access.
@@ -28,7 +30,7 @@ expected value, and the check you will use afterward.
 - Use a milestone for the outcome and an iteration for the work window. Assign current work to one appropriate sprint. Keep cross-sprint epics as rollups and review unfinished work before moving it.
 - Record hard gates as native issue dependencies. Schedule dependent pilots after isolation, migration or other prerequisite acceptance. If dates move, reconcile dependent issues, milestones and saved views.
 - Link an implementation PR to the issue and its milestone. Use a non-closing reference while acceptance is pending. Verify issue closure against its agreed outcome.
-- At release, review issue/PR membership, classification and milestone scope. Backfill only with verified release evidence. Close released milestones after all intended work is resolved and record the destination of any agreed carryover.
+- At release, use the [published version closeout](github-release.md#close-out-a-published-version) to reconcile milestones, Projects, and published evidence. Use the same checks for historical backfills.
 - At intake, use the issue forms and [staged delivery walkthrough](https://github.com/theharithsa/app-launchpad-template/blob/main/docs/promotion-walkthrough.md), or open `docs/promotion-walkthrough.md` in the generated app.
 
 ## Intake automation
@@ -42,6 +44,10 @@ The milestone job uses the event item or the open unassigned list. It preserves
 assigned milestones, uses dependency maintenance for Dependabot PRs and reopens
 a named intake milestone if required. Reconcile historical releases against
 verified evidence separately.
+
+The active sprint workflow moves a new unassigned issue to Planned and the
+current iteration. It reads each change back from GitHub and preserves existing
+assignments and deferred work. See the [onboarding setup and repair](onboarding.md).
 
 ## Keep the Project useful
 

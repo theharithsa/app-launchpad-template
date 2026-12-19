@@ -1,0 +1,60 @@
+name: Android PR checks
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: android-pr-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verification:
+    name: Android ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [debug apk, release bundle, release lint, jvm tests, emulator flows]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      - id: config
+        name: Read the Gradle, SDK and variant configuration
+        run: python3 scripts/android_pr.py config >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: ${{ steps.config.outputs.java }}
+      - name: Install compile SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platforms;android-${{ steps.config.outputs.compileSdk }} build-tools;${{ steps.config.outputs.buildTools }} platform-tools'
+      - name: Run and verify Android check
+        if: matrix.check != 'emulator flows'
+        env:
+          ANDROID_CHECK: ${{ matrix.check }}
+        run: python3 scripts/android_pr.py run "$ANDROID_CHECK"
+      - name: Enable Android emulator acceleration
+        if: matrix.check == 'emulator flows'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Exercise isolated instrumentation journeys
+        if: matrix.check == 'emulator flows'
+        uses: ReactiveCircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
+        with:
+          api-level: ${{ steps.config.outputs.emulatorApi }}
+          arch: x86_64
+          disable-animations: true
+          script: python3 scripts/android_pr.py run "emulator flows"
+      - name: Retain check and tested revision
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Android ${{ matrix.check }} receipt
+          path: android-check.json
+          if-no-files-found: error
+          retention-days: 7
