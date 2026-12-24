@@ -30,19 +30,41 @@ def skill_version(source):
 
 
 def check_repository_skill_update(root, base):
-    """Require a checked-in skill edit on a nonempty PR."""
-    result = subprocess.run(
-        ['git', 'diff', '--name-only', '--no-renames', '-z', base, 'HEAD', '--'],
-        cwd=root, check=True, capture_output=True, text=True, encoding='utf-8', timeout=15,
-    )
-    changed = result.stdout.strip('\0').split('\0') if result.stdout else []
+    """Compare committed content and both inventories, including removed paths."""
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=root, check=True, capture_output=True,
+                              encoding='utf-8', timeout=15).stdout
+
+    changed = set(git('diff', '--name-only', '--no-renames', '-z', base, 'HEAD', '--').split('\0'))
+    changed.discard('')
     if not changed:
         return []
-    catalog = load_json(root / 'skills/catalog.json')
-    skill_paths = {entry['path'] for entry in catalog['skills'] if entry['path'].startswith('skills/')}
-    if any(path in skill_paths and (root / path).is_file() for path in changed):
-        return []
-    return ['Update a registered skill under skills/ in the same pull request']
+    catalog_path = 'skills/catalog.json'
+    tracked = set(git('ls-tree', '-r', '--name-only', '-z', base).split('\0'))
+    current = json.loads(git('show', 'HEAD:' + catalog_path))
+    catalogs = [current]
+    if catalog_path in tracked and catalog_path in changed:
+        catalogs.append(json.loads(git('show', base + ':' + catalog_path)))
+
+    def meaningful(path):
+        if path not in changed or not path.startswith('skills/') or not (root / path).is_file():
+            return False
+        before = git('show', base + ':' + path) if path in tracked else ''
+        after = git('show', 'HEAD:' + path)
+        return re.sub(r'\s+', '', before) != re.sub(r'\s+', '', after)
+
+    skills = {item['path'] for item in current['skills'] if item['path'].startswith('skills/')}
+    required = set()
+    for inventory in catalogs:
+        registered = {item['id']: item['path'] for item in inventory['skills']}
+        for service in inventory['services']:
+            if any(path == src or path.startswith(src.rstrip('/') + '/')
+                   for src in service['sourcePaths'] for path in changed):
+                required.update((registered[service['skillId']], service['continuation']))
+    if not required and not any(meaningful(path) for path in skills):
+        return ['Update a registered skill under skills/ in the same pull request']
+    return [f'Update {path} with a substantive change for its service'
+            for path in sorted(required) if not meaningful(path)]
 
 
 def check_skill_release(root, base):
@@ -189,7 +211,7 @@ def main():
     if args.pr_base and not errors:
         try:
             errors = check_repository_skill_update(args.root, args.pr_base)
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
             errors = ['Could not verify repository skill changes against the PR base revision']
     if args.skill_base and not errors:
         try:

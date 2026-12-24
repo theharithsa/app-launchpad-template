@@ -7,3 +7,7 @@ Inherited template tooling is ready for a local foundation check. The new reposi
 - Change tooling through an issue-linked PR. If service registration stops midway, inspect the working tree and active processes before recovering a stale catalog lock.
 
 The v1.20.0 candidate adds the repository skill PR gate, Project sprint intake and Pipeline verification, plus the Android PR workflow example. Check the exact candidate with Foundation and exercise negative cases before applying the examples to downstream apps.
+
+## Service ownership check for #112
+
+On base ca35d3a, the candidate compares base and head service ownership and rejects whitespace-only edits. Local Python 3.12 ran all 66 foundation cases with strict encoding, including source moves, unrelated edits, removed continuations and newly registered source paths. Verify both supported runners on the exact PR before adoption. The bundled skill versions stay unchanged.
